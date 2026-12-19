@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v1.3.1--editorial--photo--kit-D99B26?style=flat-square&labelColor=151310" alt="Release v1.3.1-editorial-photo-kit">
+  <img src="https://img.shields.io/badge/Release-v1.3.2--b2b--kit-D99B26?style=flat-square&labelColor=151310" alt="Release v1.3.2-b2b-kit">
   <img src="https://img.shields.io/badge/Languages-EN_%C2%B7_DE_%C2%B7_ES_%C2%B7_FR_%C2%B7_PL_(88_Sitemap_URLs)-38BDF8?style=flat-square&labelColor=151310" alt="5 Languages 88 Sitemap URLs">
   <img src="https://img.shields.io/badge/Encryption-AES--256--GCM_(WebCrypto)-10B981?style=flat-square&labelColor=151310" alt="AES-256-GCM">
   <img src="https://img.shields.io/badge/KDF-PBKDF2--SHA256_(600k)-0284C7?style=flat-square&labelColor=151310" alt="PBKDF2 600k">
@@ -81,7 +81,7 @@ External auditors and fiduciaries can independently verify ZeroCanary's live Mai
 | **Master Governance Anchor** | `3339665` |
 | **Live Canister Wasm SHA-256** | `b6b1721e7a64e5f92c2f05b8697b71e9c552b48ebd6289e5aac994b15c1033e6` |
 | **Threshold ECDSA Public Key (`secp256k1`, compressed)** | `036e0032b752069dee0dbc076a4c4705e336199880678d0602340e56f304f1f96d` |
-| **Active Edge Production Release** | `v1.3.1-editorial-photo-kit` |
+| **Active Edge Production Release** | `v1.3.2-b2b-kit` |
 | **Public SHA-256 Proof Verifier** | [https://zerocanary.com/tools/sha256-notary](https://zerocanary.com/tools/sha256-notary) |
 
 ---
@@ -105,9 +105,9 @@ ZeroCanary operates globally across **5 languages (`EN`, `DE`, `ES`, `FR`, `PL`)
 - **Technical Architecture & Verification Guide:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **Coordinated Vulnerability Disclosure Policy:** [SECURITY.md](SECURITY.md) · [`/.well-known/security.txt`](https://zerocanary.com/.well-known/security.txt)
 - **Live Vault Console (`EN | DE | ES | FR | PL`):** [https://zerocanary.com](https://zerocanary.com)
-- **Law Firms & Fiduciary Counsel:** [`/for-law-firms`](https://zerocanary.com/for-law-firms) · [Deutsch: `/fuer-kanzleien`](https://zerocanary.com/fuer-kanzleien)
+- **Law Firms & Fiduciary Counsel:** [`/for-law-firms`](https://zerocanary.com/for-law-firms) ([EN 1-Pager PDF](https://zerocanary.com/assets/docs/ZeroCanary-Counsel-Brief-EN.pdf)) · [Deutsch: `/fuer-kanzleien`](https://zerocanary.com/fuer-kanzleien) ([DACH 1-Pager PDF](https://zerocanary.com/assets/docs/ZeroCanary-Kanzlei-Leitfaden-DACH.pdf))
 - **Architecture Comparisons:** [https://zerocanary.com/compare](https://zerocanary.com/compare)
-- **Press & Brand Kit (`v1.3.1`):** [https://zerocanary.com/press](https://zerocanary.com/press) (9 editorial 35mm photo-first visual deliverables, `?v=6`)
+- **Press & Brand Kit (`v1.3.2`):** [https://zerocanary.com/press](https://zerocanary.com/press) (9 editorial 35mm photo-first visual deliverables, `?v=6`)
 - **Continuity Tools (`SHA-256 Notary` & `Continuity Score`):** [`/tools`](https://zerocanary.com/tools)
 - **Technical Briefings:** [https://zerocanary.com/briefings](https://zerocanary.com/briefings)
 - **Discovery Metadata:** [sitemap.xml (`88` URLs)](https://zerocanary.com/sitemap.xml) · [llms.txt](https://zerocanary.com/llms.txt) · [llms-full.txt](https://zerocanary.com/llms-full.txt) · [humans.txt](https://zerocanary.com/humans.txt) · [feed.xml](https://zerocanary.com/feed.xml)
