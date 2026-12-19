@@ -22,7 +22,7 @@ Each sealed deposit binds a randomly generated 256-bit Data Encryption Key (`DEK
 
 1. **Owner Main Role (`ownerWrap`):**
    - Derived client-side via `PBKDF2-HMAC-SHA-256` (`600,000` iterations) with unique per-deposit salt.
-   - Governs live check-ins and encrypted two-way deposit updates (`PUT /api/v1/vaults/:id`) authenticated with mutual `RFC 5802 SCRAM-SHA-256` challenge-response proofs bound to action, payload hash, timestamp, and single-use nonces.
+   - Governs live check-ins and encrypted two-way deposit updates (`PUT /api/v1/vaults/:id`) authenticated with mutual `RFC 5802 SCRAM-SHA-256` challenge-response proofs bound to action, payload digest, timestamp, and single-use nonces.
 2. **Recipient Online Role (`onlineWrap` + Server Time-Lock Share `wrappedReleaseKeyB64`):**
    - Derived from the independent **Recipient Unlock Password** chosen by the owner.
    - Prevents premature decryption before countdown expiration (`T=0`) or authorized emergency counsel release (`?ert=`), while ensuring the server alone cannot decrypt any deposit without the recipient's passphrase.
@@ -64,7 +64,7 @@ Auditors can verify the live ICP Mainnet notary canister state independently aga
 | **Master Governance Anchor** | `3339665` |
 | **Live Wasm Module SHA-256** | `b6b1721e7a64e5f92c2f05b8697b71e9c552b48ebd6289e5aac994b15c1033e6` |
 | **Threshold ECDSA Public Key (`secp256k1`)** | `036e0032b752069dee0dbc076a4c4705e336199880678d0602340e56f304f1f96d` |
-| **Edge Runtime Version** | `v1.3.1-editorial-photo-kit` |
+| **Edge Runtime Version** | `v1.3.2-b2b-kit` |
 | **Object Custody Jurisdiction** | European Union (`EU / eeur`) |
 
 ---
