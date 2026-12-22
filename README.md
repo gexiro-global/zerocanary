@@ -119,4 +119,6 @@ ZeroCanary operates globally across **5 languages (`EN`, `DE`, `ES`, `FR`, `PL`)
 
 Operated by **[Gexiro Global Enterprises Ltd](https://gexiro.com)** (Gibraltar). European Union encrypted custody paired with decentralized ICP Mainnet threshold timestamp notarization.
 
+The public specification documentation in this repository is licensed under [Creative Commons Attribution 4.0 International (CC-BY-4.0)](LICENSE). Production source code for `zerocanary.com` and brand/trademark assets under `assets/` are not covered by this license.
+
 © Gexiro Global Enterprises Ltd. All rights reserved.
