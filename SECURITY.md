@@ -10,6 +10,7 @@ Report findings privately to:
 
 - **Security & Legal Desk:** `security@gexiro.com` / `legal@gexiro.com`
 - **Canonical Policy (RFC 9116):** [https://zerocanary.com/.well-known/security.txt](https://zerocanary.com/.well-known/security.txt)
+- **GitHub Private Vulnerability Reporting:** Enabled on this repository (`Security -> Advisories -> Report a vulnerability`)
 
 Please include:
 1. Affected endpoint, URL parameter, canister method, or client-side cryptographic flow.
@@ -18,9 +19,16 @@ Please include:
 
 ## Verified Production Anchor & Scope
 
-- **Active Edge Release:** `v1.3.2-b2b-kit` (`https://zerocanary.com`)
-- **ICP Mainnet Notary Canister:** `sctry-7qaaa-aaaam-qjsuq-cai` (Live Wasm SHA-256: `b6b1721e7a64e5f92c2f05b8697b71e9c552b48ebd6289e5aac994b15c1033e6`)
-- **In Scope:** `https://zerocanary.com`, `/api/v1/*` continuity endpoints, multi-file encrypted binary streaming (`/api/v1/vaults/:id/attachment`, up to `50 MB`), Envelope v3 three-role key-wrapping, SCRAM check-in verification, Duress plausible-deniability protections (`24h` coercion shield), the standalone Offline Recovery Kit (`.html`), and the Local Browser Search privacy boundary (`0` search queries sent over the network).
+- **Active Edge Release:** `v1.4.1-icp-wasm` (`https://zerocanary.com`)
+- **ICP Mainnet Notary Canister:** `sctry-7qaaa-aaaam-qjsuq-cai` (Live Wasm SHA-256: `c9d006c8f483d3d55455d48f1e9e43ebf8a043c79bcaa9b7d972e1efa1c5a1a7`)
+- **In Scope:** `https://zerocanary.com`, `/api/v1/*` continuity endpoints, Cloudflare Edge Rate Limiting (`ZC_RL_AUTH`, `ZC_RL_TELEMETRY`), signed single-use SCRAM-XOR challenge authentication on `GET /api/v1/owners/:hash/vaults` with atomic cross-isolate R2 nonce replay lock, header/POST token hygiene across `/offline-kit`, `/attachment`, and `/release` (`?token=` and `?ert=` query parameters rejected with `HTTP 400`), multi-file encrypted binary streaming (`/api/v1/vaults/:id/attachment`, up to `50 MB`), Envelope v3 three-role key-wrapping (including opt-in `offlineAirgapWrap`), SCRAM check-in verification, Duress plausible-deniability protections (`24h` coercion shield), the standalone Offline Recovery Kit (`.html`), and the Local Browser Search privacy boundary (`0` search queries sent over the network).
 - **Out of Scope:** Volumetric denial-of-service (`DoS/DDoS`), social engineering, physical attacks, or automated destructive scanning against third-party payment processors (`Stripe`, `EVM RPCs`, `ICP Rosetta`).
+
+## B2B Legal & Technical Trust Pack
+
+Fiduciary counsel, law firms, and compliance reviewers can inspect our Technical and Organizational Measures (GDPR Art. 28/32 TOMs, EU sub-processors, Sec. 203 StGB context, and Non-Notarial / Non-QTSP scope boundaries):
+
+- **English:** [https://zerocanary.com/legal/b2b-trust-pack](https://zerocanary.com/legal/b2b-trust-pack)
+- **Deutsch (DACH):** [https://zerocanary.com/legal/kanzlei-vertrauenspaket](https://zerocanary.com/legal/kanzlei-vertrauenspaket)
 
 We acknowledge valid reports promptly and remediate verified cryptographic or authorization issues with top priority.

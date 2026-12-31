@@ -16,6 +16,7 @@
 <p align="center">
   <a href="https://zerocanary.com"><img src="https://img.shields.io/badge/Platform-zerocanary.com-0C0A08?style=for-the-badge&logo=shield&logoColor=D99B26&labelColor=151310&color=1D1A16" alt="zerocanary.com"></a>
   <a href="https://zerocanary.com/for-law-firms"><img src="https://img.shields.io/badge/B2B-Law_Firms_%26_Counsel-0C0A08?style=for-the-badge&logo=scale&logoColor=D99B26&labelColor=151310&color=1D1A16" alt="For Law Firms"></a>
+  <a href="https://zerocanary.com/legal/b2b-trust-pack"><img src="https://img.shields.io/badge/Trust_Pack-GDPR_TOMs_%26_Scope-0C0A08?style=for-the-badge&logo=lock&logoColor=D99B26&labelColor=151310&color=1D1A16" alt="B2B Trust Pack"></a>
   <a href="https://zerocanary.com/press"><img src="https://img.shields.io/badge/Press_%26_Media-Brand_Kit-0C0A08?style=for-the-badge&logo=readthedocs&logoColor=D99B26&labelColor=151310&color=1D1A16" alt="Press & Media"></a>
   <a href="https://www.linkedin.com/showcase/zerocanary/"><img src="https://img.shields.io/badge/LinkedIn-ZeroCanary-0C0A08?style=for-the-badge&logo=linkedin&logoColor=D99B26&labelColor=151310&color=1D1A16" alt="LinkedIn"></a>
   <a href="https://x.com/zerocanary_com"><img src="https://img.shields.io/badge/X-@zerocanary__com-0C0A08?style=for-the-badge&logo=x&logoColor=D99B26&labelColor=151310&color=1D1A16" alt="X @zerocanary_com"></a>
@@ -24,8 +25,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v1.3.2--b2b--kit-D99B26?style=flat-square&labelColor=151310" alt="Release v1.3.2-b2b-kit">
-  <img src="https://img.shields.io/badge/Languages-EN_%C2%B7_DE_%C2%B7_ES_%C2%B7_FR_%C2%B7_PL_(88_Sitemap_URLs)-38BDF8?style=flat-square&labelColor=151310" alt="5 Languages 88 Sitemap URLs">
+  <img src="https://img.shields.io/badge/Release-v1.4.1--icp--wasm-D99B26?style=flat-square&labelColor=151310" alt="Release v1.4.1-icp-wasm">
+  <img src="https://img.shields.io/badge/Languages-EN_%C2%B7_DE_%C2%B7_ES_%C2%B7_FR_%C2%B7_PL_(90_Sitemap_URLs)-38BDF8?style=flat-square&labelColor=151310" alt="5 Languages 90 Sitemap URLs">
   <img src="https://img.shields.io/badge/Encryption-AES--256--GCM_(WebCrypto)-10B981?style=flat-square&labelColor=151310" alt="AES-256-GCM">
   <img src="https://img.shields.io/badge/KDF-PBKDF2--SHA256_(600k)-0284C7?style=flat-square&labelColor=151310" alt="PBKDF2 600k">
   <img src="https://img.shields.io/badge/Auth-SCRAM--SHA256_%2B_Threshold_secp256k1-EAB854?style=flat-square&labelColor=151310" alt="SCRAM + Threshold secp256k1">
@@ -61,13 +62,13 @@ If something unexpected happens and you stop confirming your presence on schedul
 | Capability | Technical Implementation | Operational Guarantee |
 | :--- | :--- | :--- |
 | **Client-Side Sealing (`<= 50 MB` Multi-File)** | Native W3C WebCrypto (`AES-256-GCM`, `PBKDF2-HMAC-SHA-256` at `600,000` iterations, `HKDF-SHA-256`) + in-browser multi-file `PKZIP` bundling | Unencrypted files, notes, and passphrases never leave your device (`0 bytes sent` in sandbox and continuity score evaluations). |
-| **Dual-Plane EU Custody & Threshold Notary** | European Union encrypted storage (`EU eeur`) paired with ICP Mainnet Threshold Notary canister (`sctry-7qaaa-aaaam-qjsuq-cai`) | Zero readable visibility at the storage layer paired with immutable `SHA-256` commitments and threshold `secp256k1` release attestations. |
-| **Envelope v3 Three-Role Key Separation** | Independent DEK key-wrapping across Owner Main, Recipient Online (`wrappedReleaseKeyB64` time-lock share), and Offline Kit (`offlineAirgapWrap`) roles | Heirs or legal counsel use a dedicated **Recipient Unlock Password** without ever holding the **Owner Main Password** or **Emergency Duress Password**. |
-| **Replay-Resistant Two-Way Check-Ins** | Mutual challenge-response `SCRAM-SHA-256` proofs bound to action, payload digest, timestamp, and single-use server nonces | Owners confirm availability (`24h` to `365d`), update instructions or attachments, and preserve recipient unlock wraps. |
-| **Coercion & Duress Shield (Plausible Deniability)** | Constant `HTTP 200` `HEARTBEAT_VERIFIED` duress flow + decoy cover note + decoy offline kit + `24h` public `423 Locked` shield + constant-size canister telemetry | Under physical or border pressure, an observer sees a normal check-in and harmless cover note while pre-designated counsel receives an HMAC-signed webhook (`?ert=`). |
-| **Local Browser Search (`Ctrl/Cmd+K`)** | Static index + 5-language BM25 and 13-rule intent matcher executed completely locally inside your browser | Instant search across guides, tools, and settings with **`0` network queries** and zero prompt or search-history leakage. |
-| **Standalone Offline Recovery Kit (`.html`)** | Self-contained, zero-dependency HTML + W3C WebCrypto decryptor with built-in 5-language UI (`EN`, `DE`, `ES`, `FR`, `PL`) | Embeds deposits up to `20 MB` directly inside `.html` for permanent `file:///` offline opening and streams larger `20-50 MB` packages after authorization. |
-| **Zero-Cookie, Zero-IP Telemetry & Guardrails** | Aggregated same-origin funnel metrics (`0` cookies, `0` IP storage) + edge request size caps (`256 KB` webhook guard), fetch timeouts, and rate limits | Privacy-first operational telemetry without behavioral fingerprinting or payload logging. |
+| **Dual-Plane EU Custody & Threshold Notary** | European Union encrypted storage (`EU eeur`) paired with ICP Mainnet Threshold Notary canister (`sctry-7qaaa-aaaam-qjsuq-cai`) with `MIN_SEAL_CYCLES_THRESHOLD` (`250B` cycles) | Zero readable visibility at the storage layer paired with immutable `SHA-256` commitments and threshold `secp256k1` release attestations. |
+| **Envelope v3 Three-Role Key Separation** | Independent DEK key-wrapping across Owner Main, Recipient Online (`onlineWrap` + `wrappedReleaseKeyB64` time-lock share), and opt-in Air-Gap Recipient (`offlineAirgapWrap` via `#zc-airgap-recipient-kit`) roles | Default kits remain time-locked until server release; opt-in air-gap kits allow immediate offline decryption by recipients holding the **Recipient Unlock Password** without ever exposing the **Owner Main Password** or **Emergency Duress Password**. |
+| **Replay-Resistant Auth & Two-Way Check-Ins** | Mutual challenge-response `SCRAM-SHA-256` check-ins plus signed single-use SCRAM-XOR challenge auth on `GET /api/v1/owners/:hash/vaults` with atomic cross-isolate R2 nonce replay lock | Owners verify availability (`24h` to `365d`), list deposits, and update instructions or attachments without single-use proof replay across Cloudflare Worker isolates. |
+| **Coercion & Duress Shield (Plausible Deniability)** | Constant `HTTP 200` `HEARTBEAT_VERIFIED` duress flow + decoy cover note + decoy offline kit + `24h` public `423 Locked` shield + constant-size canister telemetry | Under physical pressure, an observer sees a normal check-in and cover note while designated counsel receives an HMAC-signed webhook with `#ert=` recovery fragment and `X-ZC-Release-Token` header auth (query `?token=` / `?ert=` rejected with `HTTP 400`). |
+| **Local Browser Search (`Ctrl/Cmd+K`)** | Static index + 5-language BM25 and 13-rule intent matcher executing completely locally inside browser RAM | Instant search across guides, tools, and settings with **`0` network queries** and zero search-history leakage. |
+| **Standalone Offline Recovery Kit (`.html`)** | Downloaded via `POST /api/v1/vaults/:id/offline-kit` (`0` query tokens in URLs); self-contained HTML + W3C WebCrypto decryptor with 5-language UI (`EN`, `DE`, `ES`, `FR`, `PL`) | Embeds deposits up to `20 MB` directly inside `.html` for `file:///` offline opening and streams larger `20-50 MB` packages via header-authenticated `POST` / `X-ZC-Release-Token` after authorization. |
+| **Zero-Cookie Telemetry, Rate Limits & Webhook Parity** | Aggregated funnel metrics (`0` cookies, `0` R2 IP storage) with bot/datacenter traffic filtering, Cloudflare Edge Rate Limiting (`ZC_RL_AUTH`, `ZC_RL_TELEMETRY`), `256 KB` webhook guard, and Stripe dispute webhook parity | Privacy-first operational metrics without fingerprinting, protected by edge rate limits and automatic revocation on `charge.refunded` and `charge.dispute.*` events. |
 
 ---
 
@@ -79,9 +80,9 @@ External auditors and fiduciaries can independently verify ZeroCanary's live Mai
 | :--- | :--- |
 | **ICP Mainnet Canister ID** | `sctry-7qaaa-aaaam-qjsuq-cai` |
 | **Master Governance Anchor** | `3339665` |
-| **Live Canister Wasm SHA-256** | `b6b1721e7a64e5f92c2f05b8697b71e9c552b48ebd6289e5aac994b15c1033e6` |
+| **Live Canister Wasm SHA-256** | `c9d006c8f483d3d55455d48f1e9e43ebf8a043c79bcaa9b7d972e1efa1c5a1a7` |
 | **Threshold ECDSA Public Key (`secp256k1`, compressed)** | `036e0032b752069dee0dbc076a4c4705e336199880678d0602340e56f304f1f96d` |
-| **Active Edge Production Release** | `v1.3.2-b2b-kit` |
+| **Active Edge Production Release** | `v1.4.1-icp-wasm` |
 | **Public SHA-256 Proof Verifier** | [https://zerocanary.com/tools/sha256-notary](https://zerocanary.com/tools/sha256-notary) |
 
 ---
@@ -104,20 +105,21 @@ ZeroCanary operates globally across **5 languages (`EN`, `DE`, `ES`, `FR`, `PL`)
 
 - **Technical Architecture & Verification Guide:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **Coordinated Vulnerability Disclosure Policy:** [SECURITY.md](SECURITY.md) · [`/.well-known/security.txt`](https://zerocanary.com/.well-known/security.txt)
+- **B2B Legal & Technical Trust Pack:** [`/legal/b2b-trust-pack`](https://zerocanary.com/legal/b2b-trust-pack) (EN) · [Deutsch: `/legal/kanzlei-vertrauenspaket`](https://zerocanary.com/legal/kanzlei-vertrauenspaket) (DE) (GDPR Art. 28/32 TOMs, EU sub-processors, Sec. 203 StGB context, explicit Non-Notarial / Non-QTSP scope)
 - **Live Vault Console (`EN | DE | ES | FR | PL`):** [https://zerocanary.com](https://zerocanary.com)
 - **Law Firms & Fiduciary Counsel:** [`/for-law-firms`](https://zerocanary.com/for-law-firms) ([EN 1-Pager PDF](https://zerocanary.com/assets/docs/ZeroCanary-Counsel-Brief-EN.pdf)) · [Deutsch: `/fuer-kanzleien`](https://zerocanary.com/fuer-kanzleien) ([DACH 1-Pager PDF](https://zerocanary.com/assets/docs/ZeroCanary-Kanzlei-Leitfaden-DACH.pdf))
 - **Architecture Comparisons:** [https://zerocanary.com/compare](https://zerocanary.com/compare)
-- **Press & Brand Kit (`v1.3.2`):** [https://zerocanary.com/press](https://zerocanary.com/press) (9 editorial 35mm photo-first visual deliverables, `?v=6`)
+- **Press & Brand Kit (`v1.4.1`):** [https://zerocanary.com/press](https://zerocanary.com/press) (WebP social assets `?v=6` + EU AI Act Art. 50(2) editorial media disclosure)
 - **Continuity Tools (`SHA-256 Notary` & `Continuity Score`):** [`/tools`](https://zerocanary.com/tools)
 - **Technical Briefings:** [https://zerocanary.com/briefings](https://zerocanary.com/briefings)
-- **Discovery Metadata:** [sitemap.xml (`88` URLs)](https://zerocanary.com/sitemap.xml) · [llms.txt](https://zerocanary.com/llms.txt) · [llms-full.txt](https://zerocanary.com/llms-full.txt) · [humans.txt](https://zerocanary.com/humans.txt) · [feed.xml](https://zerocanary.com/feed.xml)
+- **Discovery Metadata:** [sitemap.xml (`90` URLs)](https://zerocanary.com/sitemap.xml) · [llms.txt](https://zerocanary.com/llms.txt) · [llms-full.txt](https://zerocanary.com/llms-full.txt) · [humans.txt](https://zerocanary.com/humans.txt) · [feed.xml](https://zerocanary.com/feed.xml)
 - **Official Channels:** [LinkedIn Showcase](https://www.linkedin.com/showcase/zerocanary/) · [X `@zerocanary_com`](https://x.com/zerocanary_com) · [Bluesky `@zerocanary.com`](https://bsky.app/profile/zerocanary.com) · [Fediverse `@zerocanary@zerocanary.com`](https://social.zerocanary.com/@zerocanary) · [Nostr NIP-05 `_@zerocanary.com`](https://zerocanary.com/.well-known/nostr.json)
 
 ---
 
 ## Legal & Governance
 
-Operated by **[Gexiro Global Enterprises Ltd](https://gexiro.com)** (Gibraltar). European Union encrypted custody paired with decentralized ICP Mainnet threshold timestamp notarization.
+Operated by **[Gexiro Global Enterprises Ltd](https://gexiro.com)** (Gibraltar). European Union encrypted custody paired with decentralized ICP Mainnet threshold timestamp notarization. ZeroCanary provides technical cryptographic custody tooling and is not a notary public, statutory trust service, or Qualified Trust Service Provider (QTSP) under eIDAS.
 
 The public specification documentation in this repository is licensed under [Creative Commons Attribution 4.0 International (CC-BY-4.0)](LICENSE). Production source code for `zerocanary.com` and brand/trademark assets under `assets/` are not covered by this license.
 

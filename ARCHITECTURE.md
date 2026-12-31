@@ -12,7 +12,7 @@ ZeroCanary separates **data confidentiality**, **encrypted persistence**, and **
 | :--- | :--- | :--- |
 | **Client Device (Browser)** | User browser via native W3C WebCrypto API | Full readable directives, multi-file attachments (`<= 50 MB`), `Owner Main Password`, `Recipient Unlock Password`, and `Emergency Duress Password`. Unencrypted files and raw keys never leave device memory. |
 | **EU Object Custody** | European Union R2 Bucket (`EU / eeur` jurisdiction) | Stores exclusively `AES-256-GCM` encrypted envelopes (`Envelope v3`), encrypted `PKZIP` attachments, `SCRAM` verifier salts/stored-keys, and SHA-256 hashed license metadata. Zero plaintext visibility. |
-| **Threshold Notary** | Autonomous ICP Mainnet Canister (`sctry-7qaaa-aaaam-qjsuq-cai`) | Records immutable `SHA-256` payload commitments, autonomous deadline sweep timestamps, and threshold `secp256k1` ECDSA release attestations. |
+| **Threshold Notary** | Autonomous ICP Mainnet Canister (`sctry-7qaaa-aaaam-qjsuq-cai`) | Records immutable `SHA-256` payload commitments, autonomous deadline sweep timestamps, `MIN_SEAL_CYCLES_THRESHOLD` (`250B` cycles) pre-seal checks, and threshold `secp256k1` ECDSA release attestations. |
 
 ---
 
@@ -22,12 +22,12 @@ Each sealed deposit binds a randomly generated 256-bit Data Encryption Key (`DEK
 
 1. **Owner Main Role (`ownerWrap`):**
    - Derived client-side via `PBKDF2-HMAC-SHA-256` (`600,000` iterations) with unique per-deposit salt.
-   - Governs live check-ins and encrypted two-way deposit updates (`PUT /api/v1/vaults/:id`) authenticated with mutual `RFC 5802 SCRAM-SHA-256` challenge-response proofs bound to action, payload digest, timestamp, and single-use nonces.
+   - Governs live check-ins, signed single-use SCRAM-XOR owner vault listing (`GET /api/v1/owners/:hash/challenge` and `GET /api/v1/owners/:hash/vaults` with atomic cross-isolate R2 nonce replay lock), and encrypted two-way deposit updates (`PUT /api/v1/vaults/:id`) authenticated with mutual `RFC 5802 SCRAM-SHA-256` challenge-response proofs bound to action, payload digest, timestamp, and single-use nonces.
 2. **Recipient Online Role (`onlineWrap` + Server Time-Lock Share `wrappedReleaseKeyB64`):**
    - Derived from the independent **Recipient Unlock Password** chosen by the owner.
-   - Prevents premature decryption before countdown expiration (`T=0`) or authorized emergency counsel release (`?ert=`), while ensuring the server alone cannot decrypt any deposit without the recipient's passphrase.
-3. **Offline Recovery Role (`offlineAirgapWrap`):**
-   - Embedded inside the standalone `.html` Offline Recovery Kit so recipients holding the downloaded recovery file and Recipient Unlock Password remain permanently independent of live servers (`file:///` recovery without network connectivity).
+   - Prevents premature decryption before countdown expiration (`T=0`) or authorized emergency counsel release (`#ert=` recovery fragment + `POST /api/v1/vaults/:id/release` / `X-ZC-Release-Token` header auth; query `?token=` and `?ert=` parameters are rejected with `HTTP 400`), so the server alone cannot decrypt any deposit without the recipient's passphrase.
+3. **Opt-In Offline Air-Gap Recovery Role (`offlineAirgapWrap`):**
+   - By default, recipient recovery kits remain server time-locked (`onlineWrap`) until disclosure. When the owner opts in (`#zc-airgap-recipient-kit`) at sealing time, `offlineAirgapWrap` is embedded inside the standalone `.html` Offline Recovery Kit so recipients holding the file and **Recipient Unlock Password** can decrypt directly under `file:///` without network connectivity.
 4. **Decoy Cover Role (`duressSecret` / Decoy Envelope):**
    - Independent encrypted cover note wrapped under the **Emergency Duress Password**, completely decoupled from primary vault key material.
 
@@ -40,7 +40,7 @@ Under physical, border, or legal coercion, entering the **Emergency Duress Passw
 - **HTTP & UI Parity:** Returns `HTTP 200` with structurally identical `HEARTBEAT_VERIFIED` confirmation and displays only the plausible Cover Note (including a matching decoy `.html` recovery export).
 - **24-Hour Public Shield:** Silently places the primary vault under a `24-hour` public `423 Locked` protection shield against automated countdown disclosure while preserving internal vault integrity.
 - **Canister Side-Channel Elimination:** Public canister health and telemetry queries normalize timing/count semantics so external observers cannot distinguish active check-in vs. duress freeze states by inspecting public canister metrics.
-- **Out-of-Band Counsel Trigger:** Dispatches an optional `HTTPS` webhook payload to pre-designated legal counsel containing an emergency recovery token (`?ert=`), authenticated with `X-ZeroCanary-Timestamp` and `X-ZeroCanary-Signature` (`HMAC-SHA-256`) under strict SSRF validation (`HTTPS`-only, private/loopback/CGNAT/cloud-metadata ranges rejected, redirects disabled).
+- **Out-of-Band Counsel Trigger:** Dispatches an optional `HTTPS` webhook payload to pre-designated legal counsel containing an emergency recovery link (`#ert=` fragment + `POST /api/v1/vaults/:id/release` / `X-ZC-Release-Token` header auth, never query-string tokens), authenticated with `X-ZeroCanary-Timestamp` and `X-ZeroCanary-Signature` (`HMAC-SHA-256`) under strict SSRF validation (`HTTPS`-only, private/loopback/CGNAT/cloud-metadata ranges rejected, redirects disabled).
 
 ---
 
@@ -48,7 +48,7 @@ Under physical, border, or legal coercion, entering the **Emergency Duress Passw
 
 ZeroCanary's quick navigator (`Ctrl/Cmd + K` or `/`) runs **without** any external search API, remote inference, or query logging:
 
-- The static index (`public/assets/zc-navigator-index.json`) is fetched once on first interaction into browser memory.
+- The static index (`public/assets/zc-navigator-index.json`, `28` docs, `13` intents, `20` localized routes) is fetched once on first interaction into browser memory.
 - Query tokenization, BM25 ranking across `EN`, `DE`, `ES`, `FR`, and `PL`, and deterministic workflow intent rules execute completely locally in your browser.
 - Search strings entered by users generate **zero** outbound `fetch`, `XHR`, or `sendBeacon` requests (`0` bytes transmitted per search).
 
@@ -62,20 +62,25 @@ Auditors can verify the live ICP Mainnet notary canister state independently aga
 | :--- | :--- |
 | **Canister Principal** | `sctry-7qaaa-aaaam-qjsuq-cai` |
 | **Master Governance Anchor** | `3339665` |
-| **Live Wasm Module SHA-256** | `b6b1721e7a64e5f92c2f05b8697b71e9c552b48ebd6289e5aac994b15c1033e6` |
+| **Live Wasm Module SHA-256** | `c9d006c8f483d3d55455d48f1e9e43ebf8a043c79bcaa9b7d972e1efa1c5a1a7` |
 | **Threshold ECDSA Public Key (`secp256k1`)** | `036e0032b752069dee0dbc076a4c4705e336199880678d0602340e56f304f1f96d` |
-| **Edge Runtime Version** | `v1.3.2-b2b-kit` |
+| **Edge Runtime Version** | `v1.4.1-icp-wasm` |
 | **Object Custody Jurisdiction** | European Union (`EU / eeur`) |
 
 ---
 
-## 6. Standalone `.html` Offline Recovery Kit Format
+## 6. Standalone `.html` Offline Recovery Kit Format & Edge Hardening
 
 Every sealed deposit produces a self-contained `.html` file operating cleanly under `file:///` with zero external CDN scripts:
 
-- **Built-in 5-Language UI:** Localized recovery workflow (`EN`, `DE`, `ES`, `FR`, `PL`) with zero network calls required for deposits `<= 20 MB`.
-- **Hybrid Large-Archive Support (`20–50 MB`):** Larger binary archives stream encrypted chunks exclusively after release authorization and decrypt locally inside your browser via W3C WebCrypto `AES-256-GCM`.
-- **Edge Hardening:** Payment verification (`Stripe`, `USDC` EVM RPCs, `ICP` Rosetta) enforces pre-image order intents (`secretCommitmentSha256`), block timestamp freshness checks, atomic cross-isolate locks with stale-lock TTL recovery, `256 KB` webhook payload limits, and `10s` upstream fetch timeouts.
+- **Built-in 5-Language UI:** Localized recovery workflow (`EN`, `DE`, `ES`, `FR`, `PL`) with zero network calls required for deposits `<= 20 MB` when decrypted via owner password or opt-in `offlineAirgapWrap`.
+- **Hybrid Large-Archive Support (`20-50 MB`):** Larger binary archives stream encrypted chunks exclusively after release authorization via header/POST credentials (`Authorization: Bearer`, `X-ZC-Release-Token`, `POST /api/v1/vaults/:id/release`) and decrypt locally inside your browser via W3C WebCrypto `AES-256-GCM`.
+- **Edge, Canister & Legal Trust Hardening (`v1.4.1-icp-wasm`):**
+  - Cloudflare Edge Rate Limiting bindings (`ZC_RL_AUTH`, `ZC_RL_TELEMETRY`) paired with signed single-use SCRAM-XOR challenge auth on `GET /api/v1/owners/:hash/vaults` (atomic R2 `If-None-Match: *` nonce replay lock).
+  - Strict query-token rejection across `/offline-kit`, `/attachment`, and `/release` (`HTTP 400` on `?token=` or `?ert=`), replaced by `POST /api/v1/vaults/:id/offline-kit`, `#ert=` recovery fragments, and `X-ZC-Release-Token` headers.
+  - ICP Mainnet canister `seal_vault` cycle-balance guard (`MIN_SEAL_CYCLES_THRESHOLD` = `250B` cycles via `ic_cdk::api::canister_balance128()`).
+  - Payment verification (`Stripe`, `USDC` EVM RPCs, `ICP` Rosetta) with pre-image order intents (`secretCommitmentSha256`), block timestamp freshness checks, atomic cross-isolate locks, Stripe dispute webhook parity (`charge.dispute.created`, `charge.dispute.closed`, `charge.dispute.funds_withdrawn`), `256 KB` webhook payload limits, and `10s` upstream fetch timeouts.
+  - Published B2B Legal & Technical Trust Pack documentation ([`/legal/b2b-trust-pack`](https://zerocanary.com/legal/b2b-trust-pack) EN, [`/legal/kanzlei-vertrauenspaket`](https://zerocanary.com/legal/kanzlei-vertrauenspaket) DE) covering GDPR Art. 28/32 TOMs, EU sub-processors, and explicit Non-Notarial / Non-QTSP scope.
 
 ---
 
