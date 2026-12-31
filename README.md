@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v1.4.1--icp--wasm-D99B26?style=flat-square&labelColor=151310" alt="Release v1.4.1-icp-wasm">
+  <img src="https://img.shields.io/badge/Release-v1.5.0--modular--hardening-D99B26?style=flat-square&labelColor=151310" alt="Release v1.5.0-modular-hardening">
   <img src="https://img.shields.io/badge/Languages-EN_%C2%B7_DE_%C2%B7_ES_%C2%B7_FR_%C2%B7_PL_(90_Sitemap_URLs)-38BDF8?style=flat-square&labelColor=151310" alt="5 Languages 90 Sitemap URLs">
   <img src="https://img.shields.io/badge/Encryption-AES--256--GCM_(WebCrypto)-10B981?style=flat-square&labelColor=151310" alt="AES-256-GCM">
   <img src="https://img.shields.io/badge/KDF-PBKDF2--SHA256_(600k)-0284C7?style=flat-square&labelColor=151310" alt="PBKDF2 600k">
@@ -62,10 +62,11 @@ If something unexpected happens and you stop confirming your presence on schedul
 | Capability | Technical Implementation | Operational Guarantee |
 | :--- | :--- | :--- |
 | **Client-Side Sealing (`<= 50 MB` Multi-File)** | Native W3C WebCrypto (`AES-256-GCM`, `PBKDF2-HMAC-SHA-256` at `600,000` iterations, `HKDF-SHA-256`) + in-browser multi-file `PKZIP` bundling | Unencrypted files, notes, and passphrases never leave your device (`0 bytes sent` in sandbox and continuity score evaluations). |
-| **Dual-Plane EU Custody & Threshold Notary** | European Union encrypted storage (`EU eeur`) paired with ICP Mainnet Threshold Notary canister (`sctry-7qaaa-aaaam-qjsuq-cai`) with `MIN_SEAL_CYCLES_THRESHOLD` (`250B` cycles) | Zero readable visibility at the storage layer paired with immutable `SHA-256` commitments and threshold `secp256k1` release attestations. |
+| **Dual-Plane EU Custody & Threshold Notary** | European Union encrypted storage (`EU eeur`) paired with ICP Mainnet Threshold Notary canister (`sctry-7qaaa-aaaam-qjsuq-cai`, `@icp-sdk/core@^6.1.5`) enforcing `MIN_SEAL_CYCLES_THRESHOLD` (`250B` cycles), low-cycles upgrade/sweep breakers (`0.1T` / `0.15T`), and zero-clone `pre_upgrade` (`std::mem::take`) | Zero readable visibility at the storage layer paired with lossless canister upgrades, immutable `SHA-256` commitments, and threshold `secp256k1` release attestations. |
 | **Envelope v3 Three-Role Key Separation** | Independent DEK key-wrapping across Owner Main, Recipient Online (`onlineWrap` + `wrappedReleaseKeyB64` time-lock share), and opt-in Air-Gap Recipient (`offlineAirgapWrap` via `#zc-airgap-recipient-kit`) roles | Default kits remain time-locked until server release; opt-in air-gap kits allow immediate offline decryption by recipients holding the **Recipient Unlock Password** without ever exposing the **Owner Main Password** or **Emergency Duress Password**. |
 | **Replay-Resistant Auth & Two-Way Check-Ins** | Mutual challenge-response `SCRAM-SHA-256` check-ins plus signed single-use SCRAM-XOR challenge auth on `GET /api/v1/owners/:hash/vaults` with atomic cross-isolate R2 nonce replay lock | Owners verify availability (`24h` to `365d`), list deposits, and update instructions or attachments without single-use proof replay across Cloudflare Worker isolates. |
 | **Coercion & Duress Shield (Plausible Deniability)** | Constant `HTTP 200` `HEARTBEAT_VERIFIED` duress flow + decoy cover note + decoy offline kit + `24h` public `423 Locked` shield + constant-size canister telemetry | Under physical pressure, an observer sees a normal check-in and cover note while designated counsel receives an HMAC-signed webhook with `#ert=` recovery fragment and `X-ZC-Release-Token` header auth (query `?token=` / `?ert=` rejected with `HTTP 400`). |
+| **Modular Edge Runtime & Cursor-Persisted GC** | Acyclic 14-module Edge Worker DAG (`22/22` automated JS/Edge tests + `9/9` Rust canister tests, `0` silent catches), cursor-persisted deadline sweep (`ops/cron-sweep-state.json`), and bounded R2 garbage collector (`ops/cron-gc-state.json`) | Eliminates 35-action cron cursor starvation and purges expired `>7d` Sandbox blobs, `>72h` pending ICP/USDC intents, and `>1h` expired owner nonces while sparing paid tiers and immutable `SHA-256` proofs. |
 | **Local Browser Search (`Ctrl/Cmd+K`)** | Static index + 5-language BM25 and 13-rule intent matcher executing completely locally inside browser RAM | Instant search across guides, tools, and settings with **`0` network queries** and zero search-history leakage. |
 | **Standalone Offline Recovery Kit (`.html`)** | Downloaded via `POST /api/v1/vaults/:id/offline-kit` (`0` query tokens in URLs); self-contained HTML + W3C WebCrypto decryptor with 5-language UI (`EN`, `DE`, `ES`, `FR`, `PL`) | Embeds deposits up to `20 MB` directly inside `.html` for `file:///` offline opening and streams larger `20-50 MB` packages via header-authenticated `POST` / `X-ZC-Release-Token` after authorization. |
 | **Zero-Cookie Telemetry, Rate Limits & Webhook Parity** | Aggregated funnel metrics (`0` cookies, `0` R2 IP storage) with bot/datacenter traffic filtering, Cloudflare Edge Rate Limiting (`ZC_RL_AUTH`, `ZC_RL_TELEMETRY`), `256 KB` webhook guard, and Stripe dispute webhook parity | Privacy-first operational metrics without fingerprinting, protected by edge rate limits and automatic revocation on `charge.refunded` and `charge.dispute.*` events. |
@@ -80,9 +81,9 @@ External auditors and fiduciaries can independently verify ZeroCanary's live Mai
 | :--- | :--- |
 | **ICP Mainnet Canister ID** | `sctry-7qaaa-aaaam-qjsuq-cai` |
 | **Master Governance Anchor** | `3339665` |
-| **Live Canister Wasm SHA-256** | `c9d006c8f483d3d55455d48f1e9e43ebf8a043c79bcaa9b7d972e1efa1c5a1a7` |
+| **Live Canister Wasm SHA-256** | `c0e53fbada0013ba51bd682ea34a231aa30c6c63ccc1dca3c8ba8549993fdd25` |
 | **Threshold ECDSA Public Key (`secp256k1`, compressed)** | `036e0032b752069dee0dbc076a4c4705e336199880678d0602340e56f304f1f96d` |
-| **Active Edge Production Release** | `v1.4.1-icp-wasm` |
+| **Active Edge Production Release** | `v1.5.0-modular-hardening` |
 | **Public SHA-256 Proof Verifier** | [https://zerocanary.com/tools/sha256-notary](https://zerocanary.com/tools/sha256-notary) |
 
 ---
@@ -109,7 +110,7 @@ ZeroCanary operates globally across **5 languages (`EN`, `DE`, `ES`, `FR`, `PL`)
 - **Live Vault Console (`EN | DE | ES | FR | PL`):** [https://zerocanary.com](https://zerocanary.com)
 - **Law Firms & Fiduciary Counsel:** [`/for-law-firms`](https://zerocanary.com/for-law-firms) ([EN 1-Pager PDF](https://zerocanary.com/assets/docs/ZeroCanary-Counsel-Brief-EN.pdf)) · [Deutsch: `/fuer-kanzleien`](https://zerocanary.com/fuer-kanzleien) ([DACH 1-Pager PDF](https://zerocanary.com/assets/docs/ZeroCanary-Kanzlei-Leitfaden-DACH.pdf))
 - **Architecture Comparisons:** [https://zerocanary.com/compare](https://zerocanary.com/compare)
-- **Press & Brand Kit (`v1.4.1`):** [https://zerocanary.com/press](https://zerocanary.com/press) (WebP social assets `?v=6` + EU AI Act Art. 50(2) editorial media disclosure)
+- **Press & Brand Kit (`v1.5.0`):** [https://zerocanary.com/press](https://zerocanary.com/press) (WebP social assets `?v=6` + EU AI Act Art. 50(2) editorial media disclosure)
 - **Continuity Tools (`SHA-256 Notary` & `Continuity Score`):** [`/tools`](https://zerocanary.com/tools)
 - **Technical Briefings:** [https://zerocanary.com/briefings](https://zerocanary.com/briefings)
 - **Discovery Metadata:** [sitemap.xml (`90` URLs)](https://zerocanary.com/sitemap.xml) · [llms.txt](https://zerocanary.com/llms.txt) · [llms-full.txt](https://zerocanary.com/llms-full.txt) · [humans.txt](https://zerocanary.com/humans.txt) · [feed.xml](https://zerocanary.com/feed.xml)
