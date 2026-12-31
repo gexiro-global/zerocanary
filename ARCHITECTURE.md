@@ -12,7 +12,7 @@ ZeroCanary separates **data confidentiality**, **encrypted persistence**, and **
 | :--- | :--- | :--- |
 | **Client Device (Browser)** | User browser via native W3C WebCrypto API | Full readable directives, multi-file attachments (`<= 50 MB`), `Owner Main Password`, `Recipient Unlock Password`, and `Emergency Duress Password`. Unencrypted files and raw keys never leave device memory. |
 | **EU Object Custody** | European Union R2 Bucket (`EU / eeur` jurisdiction) | Stores exclusively `AES-256-GCM` encrypted envelopes (`Envelope v3`), encrypted `PKZIP` attachments, `SCRAM` verifier salts/stored-keys, and SHA-256 hashed license metadata. Zero plaintext visibility. |
-| **Threshold Notary** | Autonomous ICP Mainnet Canister (`sctry-7qaaa-aaaam-qjsuq-cai`) | Records immutable `SHA-256` payload commitments, autonomous deadline sweep timestamps, `MIN_SEAL_CYCLES_THRESHOLD` (`250B` cycles) pre-seal checks, and threshold `secp256k1` ECDSA release attestations. |
+| **Threshold Notary** | Autonomous ICP Mainnet Canister (`sctry-7qaaa-aaaam-qjsuq-cai`, `@icp-sdk/core@^6.1.5`) | Records immutable `SHA-256` payload commitments, autonomous deadline sweep timestamps, pre-seal (`250B`), upgrade (`0.1T`), and sweep (`0.15T`) cycle-balance breakers, zero-clone `pre_upgrade` (`std::mem::take`), and threshold `secp256k1` ECDSA release attestations. |
 
 ---
 
@@ -62,9 +62,9 @@ Auditors can verify the live ICP Mainnet notary canister state independently aga
 | :--- | :--- |
 | **Canister Principal** | `sctry-7qaaa-aaaam-qjsuq-cai` |
 | **Master Governance Anchor** | `3339665` |
-| **Live Wasm Module SHA-256** | `c9d006c8f483d3d55455d48f1e9e43ebf8a043c79bcaa9b7d972e1efa1c5a1a7` |
+| **Live Wasm Module SHA-256** | `c0e53fbada0013ba51bd682ea34a231aa30c6c63ccc1dca3c8ba8549993fdd25` |
 | **Threshold ECDSA Public Key (`secp256k1`)** | `036e0032b752069dee0dbc076a4c4705e336199880678d0602340e56f304f1f96d` |
-| **Edge Runtime Version** | `v1.4.1-icp-wasm` |
+| **Edge Runtime Version** | `v1.5.0-modular-hardening` |
 | **Object Custody Jurisdiction** | European Union (`EU / eeur`) |
 
 ---
@@ -75,10 +75,12 @@ Every sealed deposit produces a self-contained `.html` file operating cleanly un
 
 - **Built-in 5-Language UI:** Localized recovery workflow (`EN`, `DE`, `ES`, `FR`, `PL`) with zero network calls required for deposits `<= 20 MB` when decrypted via owner password or opt-in `offlineAirgapWrap`.
 - **Hybrid Large-Archive Support (`20-50 MB`):** Larger binary archives stream encrypted chunks exclusively after release authorization via header/POST credentials (`Authorization: Bearer`, `X-ZC-Release-Token`, `POST /api/v1/vaults/:id/release`) and decrypt locally inside your browser via W3C WebCrypto `AES-256-GCM`.
-- **Edge, Canister & Legal Trust Hardening (`v1.4.1-icp-wasm`):**
+- **Edge, Canister & Modular Hardening (`v1.5.0-modular-hardening`):**
+  - Acyclic 14-module Edge Worker DAG powered by `@icp-sdk/core@^6.1.5` (replacing legacy `@dfinity/*` `3.4.3`), zero empty or silent catch blocks, and `22/22` automated JS/Edge tests alongside `9/9` Rust canister unit tests.
+  - Cursor-persisted deadline sweep (`ops/cron-sweep-state.json` eliminating >35-action cursor starvation with wrap-around pass) paired with bounded R2 garbage collection (`ops/cron-gc-state.json`) removing expired `>7d` Sandbox blobs, `>72h` pending ICP/USDC intents, and `>1h` expired owner nonces while sparing paid deposits and immutable `SHA-256` proofs.
+  - ICP Mainnet canister `pre_upgrade` zero-clone state move (`std::mem::take`) with low-cycles breakers for `upgrade` (`0.1T`) and `sweep_expired_vaults` (`0.15T`), plus pre-seal `MIN_SEAL_CYCLES_THRESHOLD` (`250B` cycles).
   - Cloudflare Edge Rate Limiting bindings (`ZC_RL_AUTH`, `ZC_RL_TELEMETRY`) paired with signed single-use SCRAM-XOR challenge auth on `GET /api/v1/owners/:hash/vaults` (atomic R2 `If-None-Match: *` nonce replay lock).
   - Strict query-token rejection across `/offline-kit`, `/attachment`, and `/release` (`HTTP 400` on `?token=` or `?ert=`), replaced by `POST /api/v1/vaults/:id/offline-kit`, `#ert=` recovery fragments, and `X-ZC-Release-Token` headers.
-  - ICP Mainnet canister `seal_vault` cycle-balance guard (`MIN_SEAL_CYCLES_THRESHOLD` = `250B` cycles via `ic_cdk::api::canister_balance128()`).
   - Payment verification (`Stripe`, `USDC` EVM RPCs, `ICP` Rosetta) with pre-image order intents (`secretCommitmentSha256`), block timestamp freshness checks, atomic cross-isolate locks, Stripe dispute webhook parity (`charge.dispute.created`, `charge.dispute.closed`, `charge.dispute.funds_withdrawn`), `256 KB` webhook payload limits, and `10s` upstream fetch timeouts.
   - Published B2B Legal & Technical Trust Pack documentation ([`/legal/b2b-trust-pack`](https://zerocanary.com/legal/b2b-trust-pack) EN, [`/legal/kanzlei-vertrauenspaket`](https://zerocanary.com/legal/kanzlei-vertrauenspaket) DE) covering GDPR Art. 28/32 TOMs, EU sub-processors, and explicit Non-Notarial / Non-QTSP scope.
 
